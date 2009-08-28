@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [ $# -ne 3 ] ; then
+	echo "Remotely cat a file with 'rcatd'."
+	echo "Usage: rcat <host> <port> <filename>"
+	exit
+fi
+java -cp bin/ RCat "$1" "$2" "$3"
