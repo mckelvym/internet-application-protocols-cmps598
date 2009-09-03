@@ -1,0 +1,52 @@
+=============================
+= RCat & RCatd Instructions =
+=============================
+Updated Wed. 9-2-09
+
+------------------
+-- Default port --
+------------------
+CATPORT=1093
+
+---------------
+-- Compiling --
+---------------
+$ ./compile
+
+If Eclipse is not available, the source files in src/ can be compiled 
+with the script 'compile' in the top level directory. This script will
+both compile and move the relevant files to the bin/ directory.
+
+If Eclipse is available, import project and run as Java Application.
+This will generate the proper *class files into the bin/ directory. 
+This will need to be done for both RCat and RCatd, if the *class files
+are not current in the bin/ directory.
+
+-------------
+-- Running --
+-------------
+Within this directory are two scripts: 'rcat' and 'rcatd'. A test file
+called 'test' has also been supplied.
+
+--------------------------
+--- Running the server ---
+--------------------------
+Listen for connections on 'port':
+$ ./rcatd <port>
+
+or
+
+Listen for connections on default port listed in above section:
+$ ./rcatd
+
+The server will automatically log all messages to the file 'log' in the
+top level directory.
+
+--------------------------
+--- Running the client ---
+--------------------------
+$ ./rcat <host> <port> <file>
+
+The client will attempt to connect to the server and retrieve the
+requested file. It will printed out if successful, otherwise error
+messages will be displayed.
