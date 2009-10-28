@@ -1,0 +1,19 @@
+#!/bin/sh 
+ 
+host=`hostname` 
+host=`echo $host | sed -e 's/.*\.//'` 
+ 
+java=javac
+if [ "$host" = "edu" ] ; then 
+        java=/pkgs2/java/bin/javac 
+fi 
+ 
+cd src 
+log4j=`find .. -name 'log4j*jar'` 
+dnsj=`find .. -name 'dns*jar'`
+mailj=`find .. -name 'mail*jar'`
+echo "Compiling.." 
+$java -classpath $log4j:$dnsj:$mailj *java 
+ 
+echo "Moving *.class to ../bin/" 
+mv *class ../bin/ 
