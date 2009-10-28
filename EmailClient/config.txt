@@ -1,0 +1,8 @@
+mailer.cacs.ull.edu
+25
+mailer.cacs.ull.edu
+110
+user
+pass
+putyouremailaddresshere
+C:\mymail\
