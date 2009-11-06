@@ -8,13 +8,9 @@ Require-Bundle: org.eclipse.ui,
  org.eclipse.core.runtime
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-1.6
-Export-Package: twitter4j;uses:="twitter4j.org.json,twitter4j.http,org.w3c.dom",
- twitter4j.examples;uses:="com.sun.syndication.feed.synd,twitter4j,org.slf4j",
- twitter4j.http;
-  uses:="javax.crypto.spec,
-   twitter4j.org.json,
-   javax.xml.parsers,
-   org.w3c.dom",
+Export-Package: twitter4j,
+ twitter4j.examples,
+ twitter4j.http,
  twitter4j.org.json,
  twitter_friend_feed;
   uses:="org.eclipse.jface.resource,

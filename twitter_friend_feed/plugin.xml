@@ -59,5 +59,29 @@
          </property>
       </product>
    </extension>
+   <extension
+         id="product"
+         point="org.eclipse.core.runtime.products">
+      <product
+            application="twitter_friend_feed.application"
+            name="Twitter Friend Feed">
+         <property
+               name="appName"
+               value="Twitter Friend Feed">
+         </property>
+         <property
+               name="aboutImage"
+               value="icons/Twitter-48x48.gif">
+         </property>
+         <property
+               name="aboutText"
+               value="Created by Mark McKelvy. This is a pretty dumb program, but it is more like a prototype..">
+         </property>
+         <property
+               name="windowImages"
+               value="icons/Twitter-16x16.gif,icons/Twitter-32x32.gif,icons/Twitter-48x48.gif,icons/Twitter-128x128.gif">
+         </property>
+      </product>
+   </extension>
 
 </plugin>
