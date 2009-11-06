@@ -21,6 +21,7 @@ public class ApplicationActionBarAdvisor extends ActionBarAdvisor {
 	// in the fill methods. This ensures that the actions aren't recreated
 	// when fillActionBars is called with FILL_PROXY.
 	private IWorkbenchAction exitAction;
+	private IWorkbenchAction aboutAction;
 
 	public ApplicationActionBarAdvisor(IActionBarConfigurer configurer) {
 		super(configurer);
@@ -36,6 +37,7 @@ public class ApplicationActionBarAdvisor extends ActionBarAdvisor {
 
 		exitAction = ActionFactory.QUIT.create(window);
 		register(exitAction);
+		aboutAction = ActionFactory.ABOUT.create(window);
 	}
 
 	protected void fillMenuBar(IMenuManager menuBar) {
@@ -43,6 +45,11 @@ public class ApplicationActionBarAdvisor extends ActionBarAdvisor {
 				IWorkbenchActionConstants.M_FILE);
 		menuBar.add(fileMenu);
 		fileMenu.add(exitAction);
+		
+		MenuManager aboutMenu = new MenuManager("&About",
+				IWorkbenchActionConstants.M_HELP);
+		menuBar.add(aboutMenu);
+		aboutMenu.add(aboutAction);
 	}
 
 }
