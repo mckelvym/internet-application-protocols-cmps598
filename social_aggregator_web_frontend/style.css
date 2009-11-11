@@ -1,0 +1,5 @@
+body{ background-color: white; color: #112A70} 
+p { color: #34A7B2; } 
+h3{ color: #112A70; }
+div.info{ position: relative; right: 20px; left: 20px; top: 20px; bottom: 90px; }
+div.abs{ position: absolute; right: 20px; left: 20px; top: 20px; bottom: 10px; }
