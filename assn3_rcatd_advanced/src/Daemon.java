@@ -1,20 +1,21 @@
-
 import java.io.File;
 
 import org.apache.log4j.Logger;
 
+public class Daemon
+{
 
-public class Daemon {
-	
-	static Logger log = Logger.getLogger("Daemon");
-	
+	static Logger	log	= Logger.getLogger("Daemon");
+
 	/**
 	 * Detach from standard out and error once startup is complete.
 	 */
-	static public boolean daemonize(){
+	static public boolean daemonize()
+	{
 		log.debug("Attempting to find daemon pidfile.");
-		String daemon_file = System.getProperty("daemon.pidfile");
-		if (daemon_file == null){
+		final String daemon_file = System.getProperty("daemon.pidfile");
+		if (daemon_file == null)
+		{
 			log.warn("Daemon pidfile couldn't be found.");
 			return false;
 		}
@@ -24,13 +25,14 @@ public class Daemon {
 		System.out.close();
 		System.err.close();
 		log.debug("Adding shutdown hook.");
-		Runtime.getRuntime().addShutdownHook(
-				new Thread() { 
-					public void run(){
-						Program.shutdown();
-					}
-				}
-			);
+		Runtime.getRuntime().addShutdownHook(new Thread()
+		{
+			@Override
+			public void run()
+			{
+				Program.shutdown();
+			}
+		});
 		return true;
 	}
 }

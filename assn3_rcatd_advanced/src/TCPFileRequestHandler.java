@@ -14,67 +14,87 @@ import org.apache.log4j.Logger;
 
 /**
  * @author mark
- *
+ * 
  */
-public class TCPFileRequestHandler extends Thread {
-	static Logger log = Logger.getLogger("TCPFileRequestHandler");
-	Socket clientSocket = null;
-	BufferedReader input = null;
-	PrintStream output = null;
-	String filename = null;
-	
+public class TCPFileRequestHandler extends Thread
+{
+	static Logger	log				= Logger.getLogger("TCPFileRequestHandler");
+	Socket			clientSocket	= null;
+	BufferedReader	input			= null;
+	PrintStream		output			= null;
+	String			filename		= null;
+
 	/**
 	 * 
 	 */
-	public TCPFileRequestHandler(Socket clientSocket) {
+	public TCPFileRequestHandler(final Socket clientSocket)
+	{
 		this.clientSocket = clientSocket;
 	}
 
-	/* (non-Javadoc)
+	/*
+	 * (non-Javadoc)
 	 * @see java.lang.Runnable#run()
 	 */
 	@Override
-	public void run() {
+	public void run()
+	{
 		File file = null;
 		input = TCPSocket.getInputStream(clientSocket);
 		output = TCPSocket.getOutputStream(clientSocket);
 		// read requested filename from client.
-		if (input != null){
-			try {
+		if (input != null)
+		{
+			try
+			{
 				filename = input.readLine();
 				log.info("Filename requested: '" + filename + "'");
-			} catch (IOException e) {
+			}
+			catch (final IOException e)
+			{
 				log.warn("Could not get filename from client.");
 			}
 		}
 
 		// attempt to locate and read file, write back to client.
-		if (filename != null && (file = new File(filename)).exists()){
+		if (filename != null && (file = new File(filename)).exists())
+		{
 			BufferedReader infile = null;
-			try {
+			try
+			{
 				infile = new BufferedReader(new FileReader(file));
 				String readLine;
-				
+
 				output.println("MEOW OK"); // file was found
-				try {
+				try
+				{
 					// read lines from file, write to client
-					while ((readLine = infile.readLine()) != null){
+					while ((readLine = infile.readLine()) != null)
+					{
 						output.println(readLine);
-						try {
+						try
+						{
 							Thread.sleep(1000);
-						} catch (InterruptedException e) {
+						}
+						catch (final InterruptedException e)
+						{
 							log.error("Couldn't get enough sleep :(");
 						}
 					}
 					infile.close();
-				} catch (IOException e) {
+				}
+				catch (final IOException e)
+				{
 					log.warn("Could not read line from file.");
 				}
-			} catch (FileNotFoundException e1) {
+			}
+			catch (final FileNotFoundException e1)
+			{
 				log.warn("Could not open file for reading because it was not found.");
 			}
 		}
-		else{
+		else
+		{
 			log.warn("Filename not supplied or file does not exist.");
 		}
 		output.println("MEOW MEOW"); // done with file or file not found
