@@ -20,6 +20,16 @@ The projects use Java 6 and Eclipse 3.5. The email client of the other group use
 | [EmailClient](EmailClient) | NetBeans, Swing | Group assignment 1: the email client of the other group (see [Credits](#credits)) |
 | [echo_server](echo_server) | `com.sun.net.httpserver` | HTTP echo server example (see [Credits](#credits)) |
 
+## Build
+
+[build.sh](build.sh) compiles the Java projects into `build/` with a current JDK (tested with JDK 17). It does not compile `twitter_friend_feed`, because that project needs Eclipse RCP. For example:
+
+```
+./build.sh
+java -cp build/assn2_rcat_rcatd RCatd 1093 &
+java -cp build/assn2_rcat_rcatd RCat localhost 1093 assn2_rcat_rcatd/test
+```
+
 ## [assn2_rcat_rcatd](assn2_rcat_rcatd)
 
 [RCat](assn2_rcat_rcatd/src/RCat.java) is a client and [RCatd](assn2_rcat_rcatd/src/RCatd.java) is a server. The client connects to the server and sends a file name. The server sends `MEOW OK`, then the lines of the file, then `MEOW MEOW`. When the file does not exist, the server sends only `MEOW MEOW`, and the client prints an error. The default port is 1093. [TCPSocket](assn2_rcat_rcatd/src/TCPSocket.java) has the socket helper methods, and [doc/](assn2_rcat_rcatd/doc) has the javadoc. The [README](assn2_rcat_rcatd/README) has the instructions.
