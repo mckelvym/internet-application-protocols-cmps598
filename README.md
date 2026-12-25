@@ -8,6 +8,8 @@ Class projects and files for Internet Application Protocols (CMPS 598) in the Fa
 
 The projects use Java 6 and Eclipse 3.5. The email client of the other group uses NetBeans. In February 2012, the assn 2 and assn 3 sources were reformatted, and `dnsjava_test` was extended. That change has its own commit.
 
+The PDF files of the report and the design draft are later exports made with LibreOffice.
+
 | Folder | Tool | Task |
 |---|---|---|
 | [assn2_rcat_rcatd](assn2_rcat_rcatd) | Java sockets | Remote `cat`: a client gets a file from a server |
@@ -99,7 +101,7 @@ Known limitations:
 
 ## [EmailServer](EmailServer)
 
-Group assignment 1. The class made two groups: one group wrote an email server, and the other group wrote an email client. The two groups agreed on the minimum SMTP implementation of RFC 5321 section 4.5.1, and on POP3 from RFC 1939. My parts were the SMTP side of the server and help with the design. My report on the assignment is [report.odt](EmailServer/report/report.odt).
+Group assignment 1. The class made two groups: one group wrote an email server, and the other group wrote an email client. The two groups agreed on the minimum SMTP implementation of RFC 5321 section 4.5.1, and on POP3 from RFC 1939. My parts were the SMTP side of the server and help with the design. My report on the assignment is in [report/](EmailServer/report) ([PDF](EmailServer/report/report.pdf), [ODT](EmailServer/report/report.odt)).
 
 The server in [src/](EmailServer/src) has these parts:
 
@@ -189,7 +191,7 @@ Known limitations:
 
 ## [social_aggregator](social_aggregator)
 
-A class project. A POOP ("Peer Of Our Peer") file lists the accounts of a user on social sites, and the names of the friends. [stephen.poop](social_aggregator/stephen.poop) is a sample. A wrapper class for each site gets the posts of the user and the friends as [Item](social_aggregator/src/Item.java) objects. [RssBuilder](social_aggregator/src/RssBuilder.java) writes the items to one RSS feed. The [design draft](social_aggregator/docs/SocialAggregatorDesignDraft1.rtf) gives the part of each person.
+A class project. A POOP ("Peer Of Our Peer") file lists the accounts of a user on social sites, and the names of the friends. [stephen.poop](social_aggregator/stephen.poop) is a sample. A wrapper class for each site gets the posts of the user and the friends as [Item](social_aggregator/src/Item.java) objects. [RssBuilder](social_aggregator/src/RssBuilder.java) writes the items to one RSS feed. The design draft gives the part of each person ([PDF](social_aggregator/docs/SocialAggregatorDesignDraft1.pdf), [RTF](social_aggregator/docs/SocialAggregatorDesignDraft1.rtf)).
 
 The classes in [src/](social_aggregator/src):
 
